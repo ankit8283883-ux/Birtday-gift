@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #16002c, #4b0878, #ff4f91);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 25px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px rgba(0,0,0,.3);
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cake {
+    font-size: clamp(65px, 15vw, 100px);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    margin: 15px 0;
+    background: linear-gradient(90deg, #fff, #ffcfdf, #ffd700);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.name {
+    color: #ffe36e;
+    font-size: clamp(27px, 6vw, 38px);
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: clamp(15px, 4vw, 19px);
+    line-height: 1.8;
+    color: #fff0f7;
+    margin: 20px auto;
+}
+
+button {
+    border: none;
+    padding: 15px 30px;
+    margin: 10px 5px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ffb6d5;
+}
+
+.surprise {
+    background: linear-gradient(45deg, #ff4f91, #ff9a44);
+    color: white;
+}
+
+.music {
+    background: white;
+    color: #8b267d;
+}
+
+#surpriseMessage {
+    display: none;
+    font-size: 21px;
+    color: #ffe36e;
+    margin-top: 25px;
+    animation: appear 1s;
+    line-height: 1.6;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    font-size: 45px;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #ffd9ed;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 18px;
+        border-radius: 22px;
+    }
+
+    button {
+        padding: 13px 23px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="name" id="birthdayName">
+        Someone Special 💖
+    </div>
+
+    <p class="message">
+        May your special day be filled with endless happiness,
+        beautiful memories, lots of laughter and unlimited love.
+        May all your dreams come true! ✨
+    </p>
+
+    <p style="font-size:25px;">🎈 🎁 🥳 🎊</p>
+
+    <button class="surprise" onclick="showSurprise()">
+        🎁 Open Your Surprise
+    </button>
+
+    <button class="music" onclick="toggleMusic()" id="musicBtn">
+        🎵 Play Music
+    </button>
+
+    <div id="surpriseMessage">
+        💝 You deserve all the happiness in the world!<br>
+        Keep smiling and shining forever! 🌟<br>
+        Lots of love! ❤️
+    </div>
+
+    <footer>
+        Made with ❤️ just for you
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+// Change the name here
+const name = "Someone Special";
+document.getElementById("birthdayName").innerText = name + " 💖";
+
+// Confetti celebration
+function celebrate() {
+    const duration = 5 * 1000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+// Surprise button
+function showSurprise() {
+    document.getElementById("surpriseMessage").style.display = "block";
+    celebrate();
+
+    confetti({
+        particleCount: 180,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+
+// Initial celebration
+window.onload = function() {
+    celebrate();
+};
+
+// Floating balloons
+const balloonEmojis = ["🎈", "🎈", "💗", "✨", "🎉"];
+
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerText =
+        balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(balloon);
+
+    setTimeout(() => balloon.remove(), 11000);
+}
+
+setInterval(createBalloon, 700);
+
+// Optional birthday music using Web Audio API
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+    [261.63, 0.3], [261.63, 0.3], [293.66, 0.6],
+    [261.63, 0.6], [349.23, 0.6], [329.63, 1],
+    [261.63, 0.3], [261.63, 0.3], [293.66, 0.6],
+    [261.63, 0.6], [392.00, 0.6], [349.23, 1]
+];
+
+function playNote() {
+    if (!musicPlaying) return;
+
+    const [frequency, duration] = melody[noteIndex];
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+
+    noteIndex = (noteIndex + 1) % melody.length;
+    musicTimer = setTimeout(playNote, duration * 1000);
+}
+
+function toggleMusic() {
+    const btn = document.getElementById("musicBtn");
+
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (musicPlaying) {
+        musicPlaying = false;
+        clearTimeout(musicTimer);
+        btn.innerText = "🎵 Play Music";
+    } else {
+        audioContext.resume();
+        musicPlaying = true;
+        btn.innerText = "🔇 Stop Music";
+        playNote();
+    }
+}
+</script>
+
+</body>
+</html>
